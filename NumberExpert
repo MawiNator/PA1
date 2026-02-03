@@ -1,0 +1,146 @@
+
+/*
+ Complete this file. 
+ Add single-line and multi-line comment to explain your code 
+ (where it is not obvious what a block of code is doing).
+ author:...
+*/
+public class NumberExpert {
+
+	/*
+	 This method returns true or false, depending on the values that are entered
+	 ...
+	*/
+	public static boolean isCoprime(int input1, int input2) {
+		int limit = input1;
+    if (input2 < input1) {//this compares the 2 values and keeps the smallest value
+      limit = input2;
+    }
+		for(int i=2; i<= limit; i++){
+			if(input1%i==0 && input2%i==0){
+				return false;
+			}
+		}
+		return true; //This line of code should return true if the loop fails to find a co-prime
+		
+	}
+
+	/*
+	 This method returns true or false, depending on whether the value entered is prime or not, and also if it follows a pattern or not
+	 ...
+	*/
+	public static boolean isFibonacciPrime(long input) {
+	  if (input < 2){
+	    return false;
+	  }
+	  boolean nuh=true;//if the loop doesn't find a number that's not prime, true is saved
+	  for (int i=2; i*i<=input; i++){
+	    if(input%i==0){
+	      nuh =false;//looks like its not prime
+	      break;
+	    }
+    }//this should check if the number is prime
+    
+    long a = 1;
+    long b =1;
+    
+	  while (b < input){
+	    long next = a+b;
+	    a=b;
+	    b=next;
+	  }
+	  return ((b==input)&&(nuh==true));
+	}//this loop should check if the number is Fibonacci or not
+
+	/*
+	 This method returns ...
+	 ...
+	*/
+	public static int countSteps(int input){
+	  if (input <= 0){
+	  return 0;
+	  }
+	  int steps =0;
+	  int num =input;
+	  while(num!=1){
+	    if(num%2==0){
+	      num /= 2;
+	    }
+	    else{
+	      num = num *3 +1;
+	    }
+	    steps++;
+	  }
+	  return steps;
+		// DELETE THE LINE BELOW ONCE YOU IMPLEMENT THE CALL!
+		//throw new RuntimeException("not implemented!");
+	}
+
+	/*
+	 This method returns the grade one gets
+	 ...
+	*/
+	public static String computeLetterGrade(
+							float classParticipation,
+							float readings,
+							float labs,
+							float programmingAssignments,
+							float midtermExam,
+							float finalExam ) {
+
+		// DELETE THE LINE BELOW ONCE YOU IMPLEMENT THE CALL!
+		
+		float totalGrade = classParticipation * 0.10f + readings * 0.10f + labs * 0.20f + programmingAssignments * 0.25f + midtermExam * 0.15f + finalExam * 0.20f;
+		if (totalGrade >= 97){
+		  return "A+";
+    }
+    else if (totalGrade >= 93){
+      return "A";
+    }
+    else if (totalGrade >= 90){
+      return "A-";
+    }
+    else if (totalGrade >= 87){
+      return "B+";
+    }
+    else if (totalGrade >= 83){
+      return "B";
+    }
+    else if (totalGrade >= 80){
+      return "B-";
+    }
+    else if (totalGrade >= 77){
+      return "C+";
+    }
+    else if (totalGrade >= 73){
+      return "C";
+    }
+    else if (totalGrade >= 70){
+      return "C-";
+    }
+    else if (totalGrade >= 67){
+      return "D+";
+    }
+    else if (totalGrade >= 63){
+      return "D";
+    }
+    else if (totalGrade >= 60){
+      return "D-";
+    }
+    else{
+      return "F";
+    }
+
+		
+		//throw new RuntimeException("not implemented!");
+	}
+
+	/*
+	 Main method. Is not tested by the gradescope tester, create your own tests here!
+	 */
+	public static void main(String[] args){
+
+		//OPTIONAL but Recommended: Write as many tests as you want here.
+	}
+
+}
